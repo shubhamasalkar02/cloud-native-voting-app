@@ -3,3 +3,7 @@ pycache/
 .env
 .venv/
 venv/
+minikube-linux-adm64  git add .gitignore git status
+/minikube-linux-adm64
+/minikube-linux-amd64
+minikube-linux-amd64

@@ -11,3 +11,63 @@ services:
     image: redis:7-alpine
     ports:
       - "6379:6379"
+
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: votes
+    volumes:
+      - ./db/init.sql:/docker-entrypoint-initdb.d/init.sql
+
+  worker:
+    build: ./worker
+    environment:
+      REDIS_HOST: redis
+      PGHOST: db
+      PGDATABASE: votes
+      PGUSER: postgres
+      PGPASSWORD: postgres
+    depends_on:
+      - redis
+      - db
+
+  result:
+    build: ./result
+    ports:
+      - "4000:4000"
+    environment:
+      PGHOST: db
+      PGDATABASE: votes
+      PGUSER: postgres
+      PGPASSWORD: postgres
+    depends_on:
+      - db
+  prometheus:
+    image: prom/prometheus:latest
+    ports:
+      - "9090:9090"
+    volumes:
+      - ./monitoring/prometheus.yml:/etc/prometheus/prometheus.yml
+    depends_on:
+      - cadvisor
+
+  grafana:
+    image: grafana/grafana:latest
+    ports:
+      - "3000:3000"
+    depends_on:
+      - prometheus
+
+  cadvisor:
+    image: gcr.io/cadvisor/cadvisor:v0.49.1
+    ports:
+      - "8080:8080"
+    volumes:
+      - /:/rootfs:ro
+      - /var/run:/var/run:ro
+      - /sys:/sys:ro
+      - /var/lib/docker:/var/lib/docker:ro
+      - /dev/disk:/dev/disk:ro
+    privileged: true
