@@ -1,17 +1,18 @@
-🚀 Cloud-Native Voting Application
-
-End-to-End DevOps | Docker | Jenkins | Kubernetes | Prometheus | Grafana
+# 🚀 Cloud-Native Voting Application
+### End-to-End DevOps, Containerization, CI Pipeline & Monitoring Project
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Docker-Containerization-blue?logo=docker" />
-  <img src="https://img.shields.io/badge/Kubernetes-Orchestration-326CE5?logo=kubernetes" />
-  <img src="https://img.shields.io/badge/Jenkins-CI%20Pipeline-D24939?logo=jenkins" />
-  <img src="https://img.shields.io/badge/Prometheus-Monitoring-orange?logo=prometheus" />
-  <img src="https://img.shields.io/badge/Grafana-Visualization-F46800?logo=grafana" />
-  <img src="https://img.shields.io/badge/Linux-Ubuntu-black?logo=linux" />
-</p>---
+  <img src="https://img.shields.io/badge/Docker-Containerization-blue?logo=docker" alt="Docker">
+  <img src="https://img.shields.io/badge/Kubernetes-Orchestration-326CE5?logo=kubernetes" alt="Kubernetes">
+  <img src="https://img.shields.io/badge/Jenkins-CI%20Pipeline-D24939?logo=jenkins" alt="Jenkins">
+  <img src="https://img.shields.io/badge/Prometheus-Monitoring-orange?logo=prometheus" alt="Prometheus">
+  <img src="https://img.shields.io/badge/Grafana-Visualization-F46800?logo=grafana" alt="Grafana">
+  <img src="https://img.shields.io/badge/Linux-Environment-black?logo=linux" alt="Linux">
+</p>
 
-📌 1. Project Overview
+---
+
+## 📌 1. Project Overview
 
 The Cloud-Native Voting Application is a hands-on DevOps project designed to demonstrate modern containerization, CI pipeline automation, Kubernetes workload management, and infrastructure monitoring practices.
 
@@ -19,7 +20,7 @@ The application follows a microservices-based architecture consisting of separat
 
 Docker and Docker Compose are used to build and manage application containers. Jenkins automates the initial Continuous Integration workflow. Kubernetes is used to practice container orchestration, while Prometheus, Grafana, and cAdvisor provide monitoring and observability.
 
-🎯 Project Objectives
+### Project Objectives
 
 - Containerize application services using Docker.
 - Manage multi-container applications using Docker Compose.
@@ -29,108 +30,88 @@ Docker and Docker Compose are used to build and manage application containers. J
 - Visualize monitoring metrics through Grafana dashboards.
 - Understand real-world DevOps workflows and troubleshooting.
 
-🏗️ 2. Project Architecture
+---
 
-Application Architecture
+## 🏗 2. Project Architecture
 
+### Architecture Diagram
 flowchart TD
-    U[User] --> V[Vote Service - Flask]
-    V --> R[Redis Queue]
-    R --> W[Worker Service]
-    W --> DB[(PostgreSQL)]
-    DB --> RS[Result Service - Node.js]
-    RS --> U
+    U[User] --> V[Vote Service]
+    V --> R[Redis Queue]
+    R --> W[Worker Service]
+    W --> DB[(PostgreSQL)]
+    DB --> RS[Result Service]
+    RS --> U
 
-CI Pipeline Architecture
+    subgraph CI["CI Pipeline"]
+        G[GitHub Repository] --> J[Jenkins]
+        J --> C[Docker Compose Validation]
+        C --> B[Docker Image Build]
+    end
 
-flowchart TD
-    G[GitHub Repository] --> J[Jenkins]
-    J --> C[Checkout]
-    C --> V[Docker Compose Validation]
-    V --> B[Docker Image Build]
-    B --> S[Build Success]
-
-Monitoring Architecture
-
-flowchart TD
-    A[Application Containers] --> CA[cAdvisor]
-    CA --> P[Prometheus]
-    P --> G[Grafana Dashboard]
-
-Application Workflow
+    subgraph Monitoring["Monitoring Stack"]
+        CA[cAdvisor] --> P[Prometheus]
+        P --> GF[Grafana Dashboard]
+    end
+### Application Workflow
 
 1. Users submit votes through the Voting Application.
 2. Redis temporarily stores voting information.
 3. Worker Service processes voting data.
 4. PostgreSQL stores processed voting results.
 5. Result Service provides voting results.
-6. Docker Compose manages application containers.
+6. Docker Compose manages the application containers.
 7. Kubernetes manages configured workloads in the local Minikube environment.
 8. Prometheus collects configured monitoring metrics.
 9. Grafana visualizes metrics through dashboards.
 
-🛠️ 3. Technology Stack
+---
 
-Technology| Purpose
-Linux / Ubuntu| Operating Environment
-Git| Version Control
-GitHub| Source Code Management
-Jenkins| CI Pipeline Automation
-Docker| Containerization
-Docker Compose| Multi-container Management
-Kubernetes| Container Orchestration
-Minikube| Local Kubernetes Environment
-Redis| In-memory Message Queue
-PostgreSQL| Relational Database
-Prometheus| Metrics Collection
-Grafana| Monitoring & Visualization
-cAdvisor| Container Metrics Collection
+## 🛠 3. Technology Stack
 
-📂 4. Repository Structure
+| Technology | Purpose |
+|---|---|
+| Linux / Ubuntu | Operating Environment |
+| Git | Version Control |
+| GitHub | Source Code Management |
+| Jenkins | CI Pipeline Automation |
+| Docker | Containerization |
+| Docker Compose | Multi-container Management |
+| Kubernetes | Container Orchestration |
+| Minikube | Local Kubernetes Environment |
+| Redis | In-memory Message Queue |
+| PostgreSQL | Relational Database |
+| Prometheus | Metrics Collection |
+| Grafana | Monitoring & Visualization |
+| cAdvisor | Container Metrics Collection |
 
+---
+
+## 📂 4. Repository Structure
 cloud-native-voting-app/
 │
 ├── vote/
-│   └── Vote application source
 │
 ├── result/
-│   └── Result application source
 │
 ├── worker/
-│   └── Worker application source
 │
 ├── db/
-│   └── Database initialization
 │
 ├── docker/
-│   └── Docker configuration
 │
 ├── k8s/
-│   ├── vote-development.yml
-│   └── vote-service.yml
 │
 ├── monitoring/
-│   ├── prometheus.yml
-│   └── grafana-dashboard.json
 │
 ├── docs/
-│   ├── architecture.png
-│   └── screenshots/
-│       ├── 01-docker-containers.png
-│       ├── 02-voting-app-ui.png
-│       ├── 03-result-api-response.png
-│       ├── 04-jenkins-pipeline-success.png
-│       ├── 05-jenkins-console-output.png
-│       ├── 06-grafana-dashboard.png
-│       ├── 07-prometheus-targets.png
-│       ├── 08-kubernetes-pods.png
-│       ├── 09-kubernetes-services.png
-│       └── 10-kubernetes-deployments.png
+│   ├── architecture.png
+│   └── screenshots/
 │
 ├── docker-compose.yml
 ├── Jenkinsfile
-├── .gitignore
 └── README.md
+---
 
 💻 5. Prerequisites
 
