@@ -1,19 +1,17 @@
+🚀 Cloud-Native Voting Application
 
-# 🚀 Cloud-Native Voting Application
-### End-to-End DevOps, Containerization, CI Pipeline & Monitoring Project
+End-to-End DevOps | Docker | Jenkins | Kubernetes | Prometheus | Grafana
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Docker-Containerization-blue?logo=docker" alt="Docker">
-  <img src="https://img.shields.io/badge/Kubernetes-Orchestration-326CE5?logo=kubernetes" alt="Kubernetes">
-  <img src="https://img.shields.io/badge/Jenkins-CI%20Pipeline-D24939?logo=jenkins" alt="Jenkins">
-  <img src="https://img.shields.io/badge/Prometheus-Monitoring-orange?logo=prometheus" alt="Prometheus">
-  <img src="https://img.shields.io/badge/Grafana-Visualization-F46800?logo=grafana" alt="Grafana">
-  <img src="https://img.shields.io/badge/Linux-Environment-black?logo=linux" alt="Linux">
-</p>
+  <img src="https://img.shields.io/badge/Docker-Containerization-blue?logo=docker" />
+  <img src="https://img.shields.io/badge/Kubernetes-Orchestration-326CE5?logo=kubernetes" />
+  <img src="https://img.shields.io/badge/Jenkins-CI%20Pipeline-D24939?logo=jenkins" />
+  <img src="https://img.shields.io/badge/Prometheus-Monitoring-orange?logo=prometheus" />
+  <img src="https://img.shields.io/badge/Grafana-Visualization-F46800?logo=grafana" />
+  <img src="https://img.shields.io/badge/Linux-Ubuntu-black?logo=linux" />
+</p>---
 
----
-
-## 📌 1. Project Overview
+📌 1. Project Overview
 
 The Cloud-Native Voting Application is a hands-on DevOps project designed to demonstrate modern containerization, CI pipeline automation, Kubernetes workload management, and infrastructure monitoring practices.
 
@@ -21,7 +19,7 @@ The application follows a microservices-based architecture consisting of separat
 
 Docker and Docker Compose are used to build and manage application containers. Jenkins automates the initial Continuous Integration workflow. Kubernetes is used to practice container orchestration, while Prometheus, Grafana, and cAdvisor provide monitoring and observability.
 
-### Project Objectives
+🎯 Project Objectives
 
 - Containerize application services using Docker.
 - Manage multi-container applications using Docker Compose.
@@ -31,102 +29,154 @@ Docker and Docker Compose are used to build and manage application containers. J
 - Visualize monitoring metrics through Grafana dashboards.
 - Understand real-world DevOps workflows and troubleshooting.
 
----
+🏗️ 2. Project Architecture
 
-## 🏗️ 2. Project Architecture
+Application Architecture
 
-### Architecture Diagram
-
-```mermaid
 flowchart TD
-    U[User] --> V[Vote Service]
+    U[User] --> V[Vote Service - Flask]
     V --> R[Redis Queue]
     R --> W[Worker Service]
     W --> DB[(PostgreSQL)]
-    DB --> RS[Result Service]
+    DB --> RS[Result Service - Node.js]
     RS --> U
 
-    subgraph CI["CI Pipeline"]
-        G[GitHub Repository] --> J[Jenkins]
-        J --> C[Docker Compose Validation]
-        C --> B[Docker Image Build]
-    end
+CI Pipeline Architecture
 
-    subgraph Monitoring["Monitoring Stack"]
-        CA[cAdvisor] --> P[Prometheus]
-        P --> GF[Grafana Dashboard]
-    end
-```
+flowchart TD
+    G[GitHub Repository] --> J[Jenkins]
+    J --> C[Checkout]
+    C --> V[Docker Compose Validation]
+    V --> B[Docker Image Build]
+    B --> S[Build Success]
 
-### Application Workflow
+Monitoring Architecture
+
+flowchart TD
+    A[Application Containers] --> CA[cAdvisor]
+    CA --> P[Prometheus]
+    P --> G[Grafana Dashboard]
+
+Application Workflow
 
 1. Users submit votes through the Voting Application.
 2. Redis temporarily stores voting information.
 3. Worker Service processes voting data.
 4. PostgreSQL stores processed voting results.
 5. Result Service provides voting results.
-6. Docker Compose manages the application containers.
+6. Docker Compose manages application containers.
 7. Kubernetes manages configured workloads in the local Minikube environment.
 8. Prometheus collects configured monitoring metrics.
 9. Grafana visualizes metrics through dashboards.
 
----
+🛠️ 3. Technology Stack
 
-## 🛠️ 3. Technology Stack
+Technology| Purpose
+Linux / Ubuntu| Operating Environment
+Git| Version Control
+GitHub| Source Code Management
+Jenkins| CI Pipeline Automation
+Docker| Containerization
+Docker Compose| Multi-container Management
+Kubernetes| Container Orchestration
+Minikube| Local Kubernetes Environment
+Redis| In-memory Message Queue
+PostgreSQL| Relational Database
+Prometheus| Metrics Collection
+Grafana| Monitoring & Visualization
+cAdvisor| Container Metrics Collection
 
-| Technology | Purpose |
-|---|---|
-| Linux / Ubuntu | Operating Environment |
-| Git | Version Control |
-| GitHub | Source Code Management |
-| Jenkins | CI Pipeline Automation |
-| Docker | Containerization |
-| Docker Compose | Multi-container Management |
-| Kubernetes | Container Orchestration |
-| Minikube | Local Kubernetes Environment |
-| Redis | In-memory Message Queue |
-| PostgreSQL | Relational Database |
-| Prometheus | Metrics Collection |
-| Grafana | Monitoring & Visualization |
-| cAdvisor | Container Metrics Collection |
+📂 4. Repository Structure
 
----
-
-## 📂 4. Repository Structure
-
-```text
 cloud-native-voting-app/
 │
 ├── vote/
+│   └── Vote application source
 │
 ├── result/
+│   └── Result application source
 │
 ├── worker/
+│   └── Worker application source
 │
 ├── db/
+│   └── Database initialization
 │
 ├── docker/
+│   └── Docker configuration
 │
 ├── k8s/
+│   ├── vote-development.yml
+│   └── vote-service.yml
 │
 ├── monitoring/
+│   ├── prometheus.yml
+│   └── grafana-dashboard.json
 │
 ├── docs/
 │   ├── architecture.png
 │   └── screenshots/
+│       ├── 01-docker-containers.png
+│       ├── 02-voting-app-ui.png
+│       ├── 03-result-api-response.png
+│       ├── 04-jenkins-pipeline-success.png
+│       ├── 05-jenkins-console-output.png
+│       ├── 06-grafana-dashboard.png
+│       ├── 07-prometheus-targets.png
+│       ├── 08-kubernetes-pods.png
+│       ├── 09-kubernetes-services.png
+│       └── 10-kubernetes-deployments.png
 │
 ├── docker-compose.yml
 ├── Jenkinsfile
+├── .gitignore
 └── README.md
-```
 
----
+💻 5. Prerequisites
 
-## 🐳 5. Docker Containerization
+Before starting the project, install the following tools:
+
+- Git
+- Docker Desktop
+- Docker Compose
+- Ubuntu / Linux / WSL
+- Jenkins
+- kubectl
+- Minikube
+
+Verify Installed Tools
+
+git --version
+docker --version
+docker compose version
+kubectl version --client
+minikube version
+
+📥 6. Clone the Repository
+
+Step 1: Open Terminal
+
+Open Ubuntu terminal or VS Code terminal.
+
+Step 2: Clone GitHub Repository
+
+git clone https://github.com/shubhamasalkar02/cloud-native-voting-app.git
+
+Step 3: Navigate to Project Directory
+
+cd cloud-native-voting-app
+
+Step 4: Verify Project Files
+
+ls -la
+
+You should now be inside the project directory.
+
+🐳 7. Docker Containerization
 
 Docker is used to containerize application services and provide a consistent runtime environment.
 
-### Key Activities
+Key Activities
 
 - Building Docker images.
 - Running application containers.
@@ -135,60 +185,82 @@ Docker is used to containerize application services and provide a consistent run
 - Configuring service communication.
 - Viewing container logs and status.
 
-### Start Application
+Step 1: Check Docker Status
 
-```bash
+docker ps
+
+Step 2: Validate Docker Compose Configuration
+
+docker compose config
+
+Step 3: Build and Start Application
+
 docker compose up -d --build
-```
 
-### Check Running Containers
+This command builds the application images and starts configured services in the background.
 
-```bash
+Step 4: Check Running Containers
+
 docker compose ps
-```
 
-### View Container Logs
+Step 5: View Container Logs
 
-```bash
 docker compose logs -f
-```
 
-### Stop Application
+Step 6: Stop Application
 
-```bash
 docker compose down
-```
 
-### Docker Containers Screenshot
+Docker Containers Screenshot
 
-![Docker Containers](docs/screenshots/01-docker-containers.png)
+"Docker Containers" (docs/screenshots/01-docker-containers.png)
 
----
+🌐 8. Application Access
 
-## ⚙️ 6. Jenkins CI Pipeline
+After starting the required containers, access the following local endpoints.
+
+Service| Local Access URL
+Voting Application| http://localhost:5000
+Result Service API| http://localhost:4000
+Prometheus| http://localhost:9090
+Grafana| http://localhost:3000
+cAdvisor| http://localhost:8080
+
+Note: These are local development endpoints. Availability depends on the corresponding containers and port mappings being active.
+
+Voting Application UI
+
+"Voting Application" (docs/screenshots/02-voting-app-ui.png)
+
+Result API Response
+
+"Result API" (docs/screenshots/03-result-api-response.png)
+
+⚙️ 9. Jenkins CI Pipeline
 
 Jenkins is used to automate the initial Continuous Integration workflow through a Jenkinsfile stored in the GitHub repository.
 
-### Pipeline Stages
+Pipeline Stages
 
-**1. Checkout**
+Stage 1: Checkout
 
 - Retrieves source code from the configured GitHub repository.
 - Uses Jenkins Source Code Management configuration.
 
-**2. Docker Compose Validation**
+Stage 2: Docker Compose Validation
 
-- Executes `docker compose config -q`.
+docker compose config -q
+
 - Validates the Docker Compose configuration.
 
-**3. Docker Image Build**
+Stage 3: Docker Image Build
 
-- Executes `docker compose build`.
+docker compose build
+
 - Builds application service images.
 
-### CI Pipeline Workflow
+CI Pipeline Workflow
 
-```text
        GitHub Repository
                |
                v
@@ -205,23 +277,24 @@ Jenkins is used to automate the initial Continuous Integration workflow through 
                |
                v
          Build Success
-```
 
-### Jenkins Pipeline Console Output
+Jenkins Pipeline Success
 
-![Jenkins Console Output](docs/screenshots/05-jenkins-console-output.png)
+"Jenkins Pipeline" (docs/screenshots/04-jenkins-pipeline-success.png)
 
-**Current Implementation:** The Jenkins pipeline performs source code checkout, Docker Compose validation, and Docker image building. Automated Kubernetes deployment is not currently configured in the Jenkinsfile.
+Jenkins Console Output
 
----
+"Jenkins Console Output" (docs/screenshots/05-jenkins-console-output.png)
 
-## ☸️ 7. Kubernetes Orchestration
+Implementation Note: The current Jenkins pipeline performs source code checkout, Docker Compose validation, and Docker image building. Automated Kubernetes deployment is not currently configured in the Jenkinsfile.
 
-Kubernetes manifests are maintained in the `k8s/` directory.
+☸️ 10. Kubernetes Orchestration
+
+Kubernetes manifests are maintained in the "k8s/" directory.
 
 Minikube is used to practice Kubernetes workload and service management in a local environment.
 
-### Kubernetes Concepts Practiced
+Kubernetes Concepts Practiced
 
 - Pods
 - Deployments
@@ -230,71 +303,81 @@ Minikube is used to practice Kubernetes workload and service management in a loc
 - Workload Management
 - Resource Verification
 
-### Kubernetes Commands
+Step 1: Start Minikube
 
-Check cluster nodes:
+minikube start
 
-```bash
+Step 2: Check Cluster Nodes
+
 kubectl get nodes
-```
 
-Check all Pods:
+Step 3: Apply Vote Deployment
 
-```bash
+kubectl apply -f k8s/vote-development.yml
+
+Step 4: Apply Vote Service
+
+kubectl apply -f k8s/vote-service.yml
+
+Step 5: Check All Pods
+
 kubectl get pods -A
-```
 
-Check Services:
+Step 6: Check Services
 
-```bash
 kubectl get services -A
-```
 
-Check Deployments:
+Step 7: Check Deployments
 
-```bash
 kubectl get deployments -A
-```
 
-Check all resources:
+Step 8: Check All Resources
 
-```bash
 kubectl get all -A
-```
 
-### Kubernetes Pods
+Kubernetes Pods
 
-![Kubernetes Pods](docs/screenshots/08-kubernetes-pods.png)
+"Kubernetes Pods" (docs/screenshots/08-kubernetes-pods.png)
 
-### Kubernetes Services
+Kubernetes Services
 
-![Kubernetes Services](docs/screenshots/09-kubernetes-services.png)
+"Kubernetes Services" (docs/screenshots/09-kubernetes-services.png)
 
-### Kubernetes Deployments
+Kubernetes Deployments
 
-![Kubernetes Deployments](docs/screenshots/10-kubernetes-deployments.png)
+"Kubernetes Deployments" (docs/screenshots/10-kubernetes-deployments.png)
 
-**Implementation Note:** The verified Kubernetes environment includes Vote, Redis, and Prometheus-related workloads. The complete application stack, including Worker and Result services, is not currently verified as deployed on Kubernetes.
+Implementation Note: The verified Kubernetes environment includes Vote, Redis, and Prometheus-related workloads. The complete application stack, including Worker and Result services, is not currently verified as deployed on Kubernetes.
 
----
-
-## 📊 8. Monitoring & Observability
+📊 11. Monitoring & Observability
 
 Prometheus, Grafana, and cAdvisor are used to monitor container performance and resource utilization.
 
-### Prometheus
+Prometheus
 
 Prometheus collects and stores time-series metrics from configured monitoring targets.
 
-### Grafana
+Access:
+
+http://localhost:9090
+
+Grafana
 
 Grafana provides visualization dashboards to analyze container performance and resource utilization.
 
-### cAdvisor
+Access:
+
+http://localhost:3000
+
+cAdvisor
 
 cAdvisor collects container-level resource usage and performance metrics.
 
-### Monitoring Metrics
+Access:
+
+http://localhost:8080
+
+Monitoring Metrics
 
 - CPU Utilization
 - Memory Consumption
@@ -303,9 +386,8 @@ cAdvisor collects container-level resource usage and performance metrics.
 - Container Resource Utilization
 - Monitoring Target Health
 
-### Monitoring Architecture
+Monitoring Workflow
 
-```text
  Application Containers
           |
           v
@@ -319,65 +401,50 @@ cAdvisor collects container-level resource usage and performance metrics.
           |
           v
   Monitoring Dashboard
-```
 
-### Grafana Dashboard
+Grafana Dashboard
 
-![Grafana Monitoring Dashboard](docs/screenshots/06-grafana-dashboard.png)
+"Grafana Monitoring Dashboard" (docs/screenshots/06-grafana-dashboard.png)
 
-### Prometheus Targets
+Prometheus Targets
 
-![Prometheus Targets](docs/screenshots/07-prometheus-targets.png)
+"Prometheus Targets" (docs/screenshots/07-prometheus-targets.png)
 
-The captured Prometheus Targets screenshot shows the Prometheus and cAdvisor targets in the `UP` state.
+The captured Prometheus Targets screenshot shows the Prometheus and cAdvisor targets in the UP state.
 
----
-
-## 📈 9. Prometheus Queries (PromQL)
+📈 12. Prometheus Queries (PromQL)
 
 The following PromQL queries are examples used for monitoring container performance.
 
-### 1. CPU Usage
+1. CPU Usage
 
-```promql
 sum by (name) (
   rate(container_cpu_usage_seconds_total{image!=""}[5m])
 ) * 100
-```
 
-### 2. CPU Usage Rate
+2. CPU Usage Rate
 
-```promql
 rate(container_cpu_usage_seconds_total[1m])
-```
 
-### 3. Memory Usage
+3. Memory Usage
 
-```promql
 container_memory_usage_bytes
-```
 
-### 4. Network Receive Traffic
+4. Network Receive Traffic
 
-```promql
 rate(container_network_receive_bytes_total[5m])
-```
 
-### 5. Network Transmit Traffic
+5. Network Transmit Traffic
 
-```promql
 rate(container_network_transmit_bytes_total[5m])
-```
 
-**Note:** Metric availability and labels depend on the configured Prometheus scrape targets and cAdvisor version.
+Note: Metric availability and labels depend on the configured Prometheus scrape targets and cAdvisor version.
 
----
-
-## 📉 10. Grafana Dashboard Panels
+📉 13. Grafana Dashboard Panels
 
 Grafana dashboards are used to visualize application and container performance.
 
-### Dashboard Panels
+Dashboard Panels
 
 - CPU Usage Monitoring
 - Memory Usage Monitoring
@@ -387,44 +454,93 @@ Grafana dashboards are used to visualize application and container performance.
 
 The dashboard helps understand container resource utilization and monitoring metrics.
 
----
+📸 14. Project Screenshots Gallery
 
-## 🔗 11. Application & Monitoring URLs
+All project screenshots are maintained in the "docs/screenshots/" directory.
 
-The following are local development URLs used during project testing.
+No.| Screenshot| Description
+01| "Docker Containers" (docs/screenshots/01-docker-containers.png)| Running application containers
+02| "Voting Application" (docs/screenshots/02-voting-app-ui.png)| Voting application interface
+03| "Result API" (docs/screenshots/03-result-api-response.png)| Voting result API output
+04| "Jenkins Pipeline" (docs/screenshots/04-jenkins-pipeline-success.png)| Successful pipeline execution
+05| "Jenkins Console" (docs/screenshots/05-jenkins-console-output.png)| CI pipeline console output
+06| "Grafana Dashboard" (docs/screenshots/06-grafana-dashboard.png)| Container monitoring metrics
+07| "Prometheus Targets" (docs/screenshots/07-prometheus-targets.png)| Monitoring target health
+08| "Kubernetes Pods" (docs/screenshots/08-kubernetes-pods.png)| Kubernetes workload status
+09| "Kubernetes Services" (docs/screenshots/09-kubernetes-services.png)| Service configuration
+10| "Kubernetes Deployments" (docs/screenshots/10-kubernetes-deployments.png)| Deployment status
 
-| Service | Local Access URL |
-|---|---|
-| Voting Application | http://localhost:5000 |
-| Result Service API | http://localhost:4000 |
-| Prometheus | http://localhost:9090 |
-| Grafana | http://localhost:3000 |
-| cAdvisor | http://localhost:8080 |
+🧪 15. Troubleshooting
 
-**Note:** These are local development endpoints. Service availability depends on the corresponding containers and port mappings being active.
+Docker Containers Not Running
 
----
+Check container status:
 
-## 📸 12. Project Screenshots
+docker compose ps
 
-Screenshots demonstrate the actual implementation and validation of different DevOps components.
+View logs:
 
-All screenshots are maintained in the `docs/screenshots/` directory.
+docker compose logs
+Docker Compose
+Configuration Error
 
-| No. | Screenshot | Description |
-|---|---|---|
-| 01 | Docker Containers | Running application containers |
-| 03 | Result API Response | Voting result API output |
-| 05 | Jenkins Console Output | Successful CI pipeline execution |
-| 06 | Grafana Dashboard | Container monitoring metrics |
-| 07 | Prometheus Targets | Monitoring target health |
-| 08 | Kubernetes Pods | Kubernetes workload status |
-| 09 | Kubernetes Services | Service configuration |
-| 10 | Kubernetes Deployments | Deployment status |
+docker compose config
 
----
+Check the YAML syntax and configuration.
 
-## 🎯 13. Key Learning Outcomes
+Kubernetes Pods Not Running
+
+kubectl get pods -A
+
+Inspect a specific Pod:
+
+kubectl describe pod <pod-name>
+
+Check logs:
+
+kubectl logs <pod-name>
+
+Kubernetes Cluster Status
+
+minikube status
+kubectl get nodes
+
+Prometheus Targets Down
+
+1. Open Prometheus Targets.
+2. Check the target status.
+3. Verify the monitoring container is running.
+4. Check the Prometheus configuration.
+5. Inspect container logs.
+
+Jenkins Pipeline Failure
+
+1. Open Jenkins Dashboard.
+2. Select the failed build.
+3. Open Console Output.
+4. Identify the failed stage.
+5. Correct the configuration.
+6. Run the pipeline again.
+
+🧹 16. Cleanup and Resource Management
+
+Stop Docker Compose Services
+
+docker compose down
+
+Stop Minikube
+
+minikube stop
+
+Delete Local Minikube Cluster
+
+Only when you no longer need the cluster:
+
+minikube delete
+
+AWS Cost Warning: This project's documented local workflow uses Minikube. If you separately created AWS resources such as EC2, EKS, Load Balancers, or EBS volumes, check and delete unused resources in the AWS Console. Stopping a service does not always stop its billing.
+
+🎯 17. Key Learning Outcomes
 
 Through this hands-on project, I gained practical experience in:
 
@@ -442,9 +558,7 @@ Through this hands-on project, I gained practical experience in:
 - Git and GitHub version control.
 - Troubleshooting container, pipeline, and Kubernetes issues.
 
----
-
-## 🔮 14. Future Enhancements
+🔮 18. Future Enhancements
 
 The following improvements are planned for future development:
 
@@ -460,35 +574,36 @@ The following improvements are planned for future development:
 - Implement Infrastructure as Code using Terraform.
 - Improve production readiness, scalability, and security.
 
----
+👨‍💻 19. Project Information
 
-## 👨‍💻 15. Project Information
+Detail| Description
+Project Name| Cloud-Native Voting Application
+Domain| DevOps / Cloud Native
+Project Type| Hands-on Portfolio Project
+Containerization| Docker
+Orchestration| Docker Compose, Kubernetes
+CI Pipeline| Jenkins
+Message Queue| Redis
+Database| PostgreSQL
+Monitoring| Prometheus, Grafana, cAdvisor
+Operating Environment| Ubuntu / Linux
+Version Control| Git and GitHub
 
-| Detail | Description |
-|---|---|
-| Project Name | Cloud-Native Voting Application |
-| Domain | DevOps / Cloud Native |
-| Project Type | Hands-on Portfolio Project |
-| Containerization | Docker |
-| Orchestration | Docker Compose, Kubernetes |
-| CI Pipeline | Jenkins |
-| Message Queue | Redis |
-| Database | PostgreSQL |
-| Monitoring | Prometheus, Grafana, cAdvisor |
-| Operating Environment | Ubuntu / Linux |
-| Version Control | Git and GitHub |
+Author
 
-### Author
-
-**Shubham Asalkar**
+Shubham Asalkar
 
 BSc Computer Science | Aspiring DevOps Engineer
 
-GitHub: [shubhamasalkar02](https://github.com/shubhamasalkar02)
+GitHub: "shubhamasalkar02" (https://github.com/shubhamasalkar02)
+
+Project Repository:
+
+"Cloud-Native Voting Application" (https://github.com/shubhamasalkar02/cloud-native-voting-app)
 
 ---
 
-## ⭐ Conclusion
+⭐ Conclusion
 
 This project demonstrates hands-on experience with modern DevOps and cloud-native technologies.
 
